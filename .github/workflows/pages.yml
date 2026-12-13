@@ -318,6 +318,12 @@ jobs:
           print('3-stage foF2 skill:',d['status'],'matched:',d['total_matches'])
           PYTEST
 
+      - name: Build foF2 I-scale research forecast
+        run: |
+          node scripts/extract_i_scale.mjs docs/ion_forecast.json "$RUNNER_TEMP/fof2-i-scale-input.json"
+          python scripts/build_i_scale.py --history _swift_ion_history --docs docs --forecast "$RUNNER_TEMP/fof2-i-scale-input.json" --coefficients data/input/i_scale_coefficients.csv
+          node --test tests/test-i-scale.mjs
+
       - name: Commit 365-day history to dedicated branch
         shell: bash
         run: |
@@ -351,6 +357,7 @@ jobs:
             docs/fof2_calibration.json
             docs/nict_fof2_status.json
             docs/nict_fof2_4station.csv
+            docs/i_scale.json
             docs/fof2_drivers.json
             docs/swifttec_kp_issued.json
             docs/space_weather.json
